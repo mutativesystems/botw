@@ -2,10 +2,13 @@ add_subdirectory(Actor)
 add_subdirectory(AOC)
 add_subdirectory(AutoPlacement)
 add_subdirectory(Cooking)
+add_subdirectory(Event)
 add_subdirectory(Scene)
 add_subdirectory(UI)
 
 target_sources(uking PRIVATE
+  AmiiboMgr.cpp
+  AmiiboMgr.h
   gameItemUtils.cpp
   gameItemUtils.h
   gamePlayReport.cpp
@@ -14,8 +17,15 @@ target_sources(uking PRIVATE
   ActorHeapUtil.h
   E3Mgr.cpp
   E3Mgr.h
+  IceMakerMgr.cpp
+  IceMakerMgr.h
+  MagneMgr.cpp
+  MagneMgr.h
   NXArgs.cpp
   NXArgs.h
+  ItemMgrRemoteBombSlots.cpp
+  ItemMgr.cpp
+  ItemMgr.h
   SystemPauseMgr.cpp
   SystemPauseMgr.h
 )

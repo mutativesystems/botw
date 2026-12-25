@@ -11,6 +11,9 @@ PlayerInfo::Info4::Info4() = default;
 PlayerInfo::Info4::~Info4() = default;
 PlayerInfo::Info5::Info5() = default;
 PlayerInfo::Info5::~Info5() = default;
+
+bool PlayerInfo::isUsingSwitchControlsMaybe() { return true; }
+
 PlayerInfo::Info6::Info6() = default;
 PlayerInfo::Info6::~Info6() = default;
 PlayerInfo::Info7::Info7() = default;

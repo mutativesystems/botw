@@ -1,6 +1,8 @@
 add_subdirectory(Actor)
 
 target_sources(uking PRIVATE
+  sndExpressionSoundCtrl.cpp
+  sndExpressionSoundCtrl.h
   sndInfoData.cpp
   sndInfoData.h
   sndMusicDefinition.cpp

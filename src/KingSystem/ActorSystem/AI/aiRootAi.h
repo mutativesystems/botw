@@ -40,6 +40,7 @@ public:
     const ParamPack& getMapUnitParams() const { return mMapUnitParams; }
     const ParamPack& getAiTreeParams() const { return mAiTreeParams; }
     u32 getI() const { return mI; }
+    void setI(u32 i) { mI = i; }
     bool isActorDeletedOrDeleting() const;
 
     const Actions& getActions() const { return mActions; }

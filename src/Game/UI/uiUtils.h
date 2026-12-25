@@ -44,4 +44,9 @@ act::CreateEquipmentSlot getCreateEquipmentSlot(ui::PouchItemType type);
 ui::EquipmentSlot getEquipmentSlot(act::CreateEquipmentSlot slot);
 bool createEquipmentFromItem(const ui::PouchItem* item, const sead::SafeString& caller);
 
+// TODO: move to another translation unit (TBD)
+void* getScreenWidget(s32 screen_id, s32);
+void createAndLoadScreenIfNeededImpl(s32 screen_id, void* = nullptr);
+bool checkIsGetRune(s32 rune_type, bool = false);
+
 }  // namespace uking::ui

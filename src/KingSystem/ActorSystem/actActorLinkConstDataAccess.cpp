@@ -197,9 +197,9 @@ bool ActorLinkConstDataAccess::wakeUp(BaseProc::SleepWakeReason reason) const {
 }
 
 bool ActorLinkConstDataAccess::setProperties(int x, const sead::Matrix34f& mtx,
-                                             const sead::Vector3f& vel,
-                                             const sead::Vector3f& ang_vel,
-                                             const sead::Vector3f& scale, bool is_life_infinite,
+                                             const sead::Vector3f* vel,
+                                             const sead::Vector3f* ang_vel,
+                                             const sead::Vector3f* scale, bool is_life_infinite,
                                              int i, int life) const {
     auto* actor = getActor();
     if (!actor)
@@ -208,9 +208,9 @@ bool ActorLinkConstDataAccess::setProperties(int x, const sead::Matrix34f& mtx,
     return true;
 }
 
-bool ActorLinkConstDataAccess::setProperties(const sead::Matrix34f& mtx, const sead::Vector3f& vel,
-                                             const sead::Vector3f& ang_vel,
-                                             const sead::Vector3f& scale, bool is_life_infinite,
+bool ActorLinkConstDataAccess::setProperties(const sead::Matrix34f& mtx, const sead::Vector3f* vel,
+                                             const sead::Vector3f* ang_vel,
+                                             const sead::Vector3f* scale, bool is_life_infinite,
                                              int i, int life) const {
     return setProperties(0, mtx, vel, ang_vel, scale, is_life_infinite, i, life);
 }
@@ -228,6 +228,11 @@ bool ActorLinkConstDataAccess::isStateCalc() const {
 bool ActorLinkConstDataAccess::isDeletedOrDeleting() const {
     auto* actor = getActor();
     return actor && actor->isDeletedOrDeleting();
+}
+
+bool ActorLinkConstDataAccess::hasFadeoutDeleteType() const {
+    auto* actor = getActor();
+    return actor && actor->hasFadeOutDeleteType();
 }
 
 res::GParamList* ActorLinkConstDataAccess::getGParamList() const {
@@ -409,7 +414,17 @@ bool ActorLinkConstDataAccess::horseTargetedIsCircularMoveAlways() const {
     return gparam->getHorseTargetedInfo()->mIsCircularMoveAlways.ref();
 }
 
-const sead::Matrix34f& ActorLinkConstDataAccess::getActorMtx() {
+bool ActorLinkConstDataAccess::setSleepingActorMtx(const sead::Matrix34f& mtx) {
+    auto* actor = getActor();
+    if (actor && actor->isSleep()) {
+        actor->setMtx(mtx, true, true);
+        actor->nullsub_4648();
+        return true;
+    }
+    return false;
+}
+
+const sead::Matrix34f& ActorLinkConstDataAccess::getActorMtx() const {
     const Actor* actor = mProc ? sead::DynamicCast<Actor>(mProc) : nullptr;
     if (actor)
         return actor->getMtx();

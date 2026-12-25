@@ -182,4 +182,17 @@ bool createEquipmentFromItem(const ui::PouchItem* item, const sead::SafeString& 
     return false;
 }
 
+// TODO: stub
+void* getScreenWidget(s32 screen_id, s32) {
+    return nullptr;
+}
+
+// TODO: stub
+void createAndLoadScreenIfNeededImpl(s32 screen_id, void*) {}
+
+// TODO: stub
+bool checkIsGetRune(s32 rune_type, bool) {
+    return false;
+}
+
 }  // namespace uking::ui

@@ -5,6 +5,8 @@ target_sources(uking PRIVATE
   uiPauseMenuDataMgr.h
   uiDurationTimer.cpp
   uiDurationTimer.h
+  uiScreenMgr.cpp
+  uiScreenMgr.h
   uiUtils.cpp
   uiUtils.h
 )

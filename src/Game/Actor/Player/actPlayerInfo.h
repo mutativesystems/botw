@@ -66,6 +66,9 @@ public:
     // TODO: name and PlayerBase vtable
     sead::Vector3f& getPlayerM265();
 
+    // TODO: need a better name guess for this
+    static bool isUsingSwitchControlsMaybe();
+
 private:
     // These are probably debug stuff that were removed
     class Info1 : public PlayerInfoBase {

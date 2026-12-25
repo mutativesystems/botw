@@ -14,6 +14,15 @@ public:
 
     // FIXME: name for x
     void setExtraLife(s32 extra_life, f32 x);
+
+    // TODO: stubs
+    bool checkCanUseRuneCommon() const;
+    bool checkCanUseMagnesis() const;
+    bool checkCanUseRemoteBomb() const;
+    bool checkCanUseCamera() const;
+    bool checkCanUseMotorcycle() const;
+    bool checkCanUseAmiibo() const;
+    f32 getRemoteBombParamForUpgradeLevel() const;
 };
 
 }  // namespace uking::act

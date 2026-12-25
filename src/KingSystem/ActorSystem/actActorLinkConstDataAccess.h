@@ -50,7 +50,7 @@ public:
     }
 
     const MesTransceiverId* getMessageTransceiverId() const;
-    const sead::Matrix34f& getActorMtx();
+    const sead::Matrix34f& getActorMtx() const;
 
     bool linkAcquire(BaseProcLink* link) const;
     bool linkAcquireImmediately(BaseProcLink* link) const;
@@ -75,6 +75,7 @@ public:
     u32 getId() const;
     bool acquireConnectedCalcParent(BaseProcAccessor* accessor) const;
     bool acquireConnectedCalcChild(BaseProcAccessor* accessor) const;
+    bool getConnectedCalcParentMtx(sead::Matrix34f* mtx) const;
     bool hasConnectedCalcParent() const;
     bool checkFlag2B() const;
 
@@ -82,15 +83,16 @@ public:
     bool fadeoutDelete(BaseProc::DeleteReason reason) const;
     bool sleep(BaseProc::SleepWakeReason reason) const;
     bool wakeUp(BaseProc::SleepWakeReason reason) const;
-    bool setProperties(int x, const sead::Matrix34f& mtx, const sead::Vector3f& vel,
-                       const sead::Vector3f& ang_vel, const sead::Vector3f& scale,
+    bool setProperties(int x, const sead::Matrix34f& mtx, const sead::Vector3f* vel,
+                       const sead::Vector3f* ang_vel, const sead::Vector3f* scale,
                        bool is_life_infinite, int i, int life) const;
-    bool setProperties(const sead::Matrix34f& mtx, const sead::Vector3f& vel,
-                       const sead::Vector3f& ang_vel, const sead::Vector3f& scale,
+    bool setProperties(const sead::Matrix34f& mtx, const sead::Vector3f* vel,
+                       const sead::Vector3f* ang_vel, const sead::Vector3f* scale,
                        bool is_life_infinite, int i, int life) const;
     bool isStateSleep() const;
     bool isStateCalc() const;
     bool isDeletedOrDeleting() const;
+    bool hasFadeoutDeleteType() const;
 
     res::GParamList* getGParamList() const;
     res::Shop* getShopData() const;
@@ -114,6 +116,10 @@ public:
 
     const sead::Vector3f& getAttentionPos() const;
 
+    // TODO: blocked by Actor::findPhysicsBodyByName, RigidBodyAccessor::getAccessor
+    bool getActorNamedBodyTransformOrMtx(sead::Matrix34f* mtx,
+                                         const sead::SafeString& body_name) const;
+
     void setThisActorAsParent(BaseProc* child, bool delete_parent_on_delete);
     void setThisActorAsChild(BaseProc* parent, bool delete_child_on_delete);
 
@@ -127,6 +133,8 @@ public:
     f32 getHorseMoveRadius() const;
     f32 getHorseAvoidOffset() const;
     bool horseTargetedIsCircularMoveAlways() const;
+
+    bool setSleepingActorMtx(const sead::Matrix34f& mtx);
 
 private:
     Actor* getActor() const;

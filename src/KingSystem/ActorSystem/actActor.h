@@ -15,6 +15,7 @@
 #include "KingSystem/ActorSystem/actPhysicsConstraints.h"
 #include "KingSystem/ActorSystem/actPhysicsUserTag.h"
 #include "KingSystem/Map/mapMubinIter.h"
+#include "KingSystem/Physics/RigidBody/physRigidBodyAccessor.h"
 #include "KingSystem/Utils/AtomicLongBitFlag.h"
 #include "KingSystem/Utils/Thread/ActorMessageTransceiver.h"
 
@@ -146,6 +147,8 @@ public:
     phys::RigidBody* getMainBody() const { return mMainBody; }
     phys::RigidBody* getTgtBody() const { return mTgtBody; }
 
+    bool hasFadeOutDeleteType() const { return mFadeoutDeleteType != 0; }
+
     const MesTransceiverId* getMesTransceiverId() const { return mMsgTransceiver.getId(); }
     void sendMessage(const MesTransceiverId& dest, const MessageType& type, void* user_data,
                      bool ack);
@@ -157,6 +160,7 @@ public:
     void setDeleteDistance(f32 distance) { mDeleteDistanceSq = sead::Mathf::square(distance); }
 
     phys::CharacterController* getCharacterController();
+    phys::RigidBodyAccessor* findPhysicsBodyByName(const char* body, const char* name);
 
     void clearFlag(ActorFlag flag);
     bool checkFlag(ActorFlag flag) const;
@@ -164,8 +168,9 @@ public:
     void setFlag(ActorFlag flag, bool on);
     bool fadeoutDelete(DeleteType type, DeleteReason reason, bool* ok = nullptr);
 
-    void setProperties(int x, const sead::Matrix34f& mtx, const sead::Vector3f& vel,
-                       const sead::Vector3f& ang_vel, const sead::Vector3f& scale,
+    void setMatrix(const sead::Matrix34f& mtx, const sead::Vector3f* scale);
+    void setProperties(int x, const sead::Matrix34f& mtx, const sead::Vector3f* vel,
+                       const sead::Vector3f* ang_vel, const sead::Vector3f* scale,
                        bool is_life_infinite, int i, int life) const;
 
     // FIXME: figure out return types, parameters and names
@@ -224,7 +229,7 @@ public:
     virtual int getCalcTiming();
     virtual void shouldUpdateCharacterController();
     virtual void updateMtxFromPhysics();
-    virtual void setMtx();
+    virtual void setMtx(const sead::Matrix34f& mtx, bool a2, bool a3);
     virtual void shouldUpdateCloth();
     virtual s32* getLife();
     virtual void updateAttentionPos();
@@ -295,6 +300,7 @@ public:
     void emitBasicSigOff();
     bool checkBasicSig() const;
 
+    void nullsub_4648();
     void nullsub_4649();  // Some kind of logging which has been excluded from the build?
 
     sead::TypedBitFlag<ActorFlag2>& getActorFlags2() { return mActorFlags2; }

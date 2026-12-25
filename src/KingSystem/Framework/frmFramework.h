@@ -12,4 +12,6 @@ struct Framework {
     nn::oe::OperationMode mOperationMode;
 };
 
+bool isNpadStyleTag0EmptyMaybe();
+
 }  // namespace ksys::frm
